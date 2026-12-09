@@ -1,0 +1,19 @@
+name: DropXpMobs
+version: '${version}'
+main: me.dropxpmobs.DropXpMobsPlugin
+api-version: '26.3'
+authors: [MrFanzi]
+description: 'Плагин от игрока MrFanzi. Опыт с мобов от давки и визер-розы + гаст поднимает лодки с игроками на поводке.'
+commands:
+  dropxpmobs:
+    description: '[MrFanzi] Настройки DropXpMobs: опыт с мобов (давка, визер-роза) и лодки на поводке у гаста. /dropxpmobs help — все команды'
+    usage: |-
+      /dropxpmobs true|false - вкл/выкл опыт с мобов от давки и визер-розы
+      /dropxpmobs ghast true|false - вкл/выкл подъём лодок с игроками гастом
+      /dropxpmobs status - статус плагина
+      /dropxpmobs help - список команд
+    permission: dropxpmobs.admin
+permissions:
+  dropxpmobs.admin:
+    description: Доступ к команде /dropxpmobs (плагин от MrFanzi)
+    default: op

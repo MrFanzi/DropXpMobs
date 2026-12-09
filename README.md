@@ -2,109 +2,109 @@
 
 # 🧪 DropXpMobs
 
-**Опыт с мобов от давки и визер-розы + гаст, который поднимает лодки с игроками**
+**Mobs killed by entity cramming or wither roses drop XP again**
 
 [![Paper](https://img.shields.io/badge/Paper-26.3-blue?style=for-the-badge)](https://papermc.io/)
 [![Java](https://img.shields.io/badge/Java-25-orange?style=for-the-badge)](https://adoptium.net/)
 [![License](https://img.shields.io/badge/License-GPL--3.0-green?style=for-the-badge)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/MrFanzi/DropXpMobs?style=for-the-badge)](https://github.com/MrFanzi/DropXpMobs/releases/latest)
 
-Плагин от игрока **MrFanzi** · только сервер · [English below](#english)
+[![Support me on Ko-fi](https://img.shields.io/badge/Support_the_author-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/mrfanzi)
+
+Made by **MrFanzi** · server-side only · [Русский ниже](#русский)
 
 </div>
 
 ---
 
-## ✨ Возможности
+## ✨ Features
 
-### 💀 Опыт с мобов от давки и визер-розы
-| Как умер моб | Ваниль | С DropXpMobs |
+| How the mob died | Vanilla | With DropXpMobs |
 |---|:---:|:---:|
-| Давка (entity cramming, например 24+ вагонеток в блоке) | ❌ | ✅ |
-| Иссушение от **визер-розы** | ❌ | ✅ |
-| Иссушение от визер-скелета, визера, `/effect` | ❌ | ❌ |
-| Убит игроком | ✅ | ✅ (без двойного опыта) |
+| Entity cramming (e.g. 24+ minecarts in one block) | ❌ | ✅ |
+| Wither effect from a **wither rose** | ❌ | ✅ |
+| Wither from a wither skeleton, the Wither, `/effect` | ❌ | ❌ |
+| Killed by a player | ✅ | ✅ (no double XP) |
 
-- Опыта выпадает столько же, сколько при убийстве моба игроком.
-- Плагин отличает визер-розу от других источников иссушения.
+- The mob drops the same XP as if a player had killed it.
+- The plugin tracks where the wither effect came from, so only wither roses count.
+- Great for minecart cramming farms and wither rose farms.
+- 🔔 Admins get a chat message when a new version (with bug fixes) is released.
+- 🌐 Messages in English and Russian (auto-detected from each player's game language).
 
-### 👻 Лодки на поводке у счастливого гаста
-В ваниле лодку с игроком, привязанную к счастливому гасту, поднять нельзя: гаст улетает, а поводок рвётся. DropXpMobs это исправляет:
+### ❓ Does a mob die from touching a single minecart?
+**No.** We tested it on Paper 26.3:
 
-- 🎈 гаст поднимает и переносит лодку с игроком, лодка висит под ним;
-- 🔗 поводок не рвётся, пока лодка немного отстаёт (обрывается только при отставании больше 28 блоков);
-- 🛡️ игрока **не кикает** за «полёт на транспорте»;
-- 🚂 работают цепочки: **гаст → лодка → лодка с игроком**;
-- 🛬 обычное поведение возвращается, когда лодка садится на землю или воду, когда игрок выходит и когда функция выключена.
+| Minecarts in the block with the mob | Result |
+|:---:|---|
+| 1, 2, 23 | the mob stays alive |
+| **24** and more | the mob dies from cramming and drops XP |
 
-<details>
-<summary>🔧 Почему так происходит в ваниле</summary>
+The limit is the vanilla game rule `max_entity_cramming` (24 by default): a mob takes cramming damage when it touches **24 or more** other pushable entities. Also, Paper puts mobs far from players to sleep (entity activation range), and a sleeping mob doesn't take cramming damage. Keep a player nearby or use [ChunkLoaderFix](https://github.com/MrFanzi/ChunkLoaderFix) to keep farms in loaded chunks working.
 
-Лодкой, в которой сидит игрок, управляет клиент, а не сервер. Сервер считает силу натяжения поводка, но в том же тике обнуляет скорость такой лодки и не отправляет её клиенту. Гаст улетает, лодка стоит, и поводок рвётся по расстоянию. Плагин после тика лодки сам считает натяжение поводка и отправляет скорость клиенту. Пока гаст несёт лодку, плагин сам управляет её гравитацией, чтобы сервер не кикнул игрока за полёт.
-</details>
+> 👻 Looking for happy ghasts that lift leashed boats with players? That feature now lives in its own plugin: **[LeashBoats](https://github.com/MrFanzi/LeashBoats)**.
 
 ---
 
-## 📜 Команды
+## 📜 Commands
 
-| Команда | Описание |
+| Command | Description |
 |---|---|
-| `/dropxpmobs true` · `false` | вкл/выкл опыт с мобов от давки и визер-розы |
-| `/dropxpmobs ghast true` · `false` | вкл/выкл подъём лодок с игроками гастом |
-| `/dropxpmobs status` | статус плагина и статистика |
-| `/dropxpmobs help` | список команд |
+| `/dropxpmobs true` · `false` | turn XP from cramming and wither roses on / off |
+| `/dropxpmobs status` | plugin status, statistics and update info |
+| `/dropxpmobs reload` | reload `config.yml` |
+| `/dropxpmobs help` | list of commands |
 
-## 🔑 Права
+## 🔑 Permissions
 
-| Право | По умолчанию | Описание |
+| Permission | Default | Description |
 |---|---|---|
-| `dropxpmobs.admin` | OP | доступ к команде `/dropxpmobs` |
+| `dropxpmobs.admin` | OP | access to `/dropxpmobs` and update notifications |
 
-## ⚙️ Конфиг
+## ⚙️ Config
 
 `plugins/DropXpMobs/config.yml`
 ```yaml
-# Опыт с мобов, умерших от давки и визер-розы
-enabled: true
-
-# Гаст поднимает лодки с игроками на поводке
-ghast-boats: true
+enabled: true            # XP from cramming and wither roses
+language: auto           # auto | en | ru
+check-for-updates: true  # tell admins in chat about new versions
 ```
 
----
+## 📦 Installation
+1. Download the jar from the [latest release](https://github.com/MrFanzi/DropXpMobs/releases/latest).
+2. Put it into your Paper 26.3 server's `plugins` folder.
+3. Restart the server.
 
-## 📦 Установка
-1. Скачайте jar из [последнего релиза](https://github.com/MrFanzi/DropXpMobs/releases/latest).
-2. Положите его в папку `plugins` сервера Paper 26.3.
-3. Перезапустите сервер.
-
-## 🛠️ Сборка из исходников
-Нужна **JDK 25**.
+## 🛠️ Building
+Requires **JDK 25**.
 ```bash
 git clone https://github.com/MrFanzi/DropXpMobs.git
 cd DropXpMobs
 ./gradlew build
 ```
-Готовый jar появится в `build/libs/`.
+The jar will be in `build/libs/`.
 
 ---
 
-<a name="english"></a>
-## 🇬🇧 English
+<a name="русский"></a>
+## 🇷🇺 Русский
 
-**DropXpMobs** is a Paper 26.3 plugin by **MrFanzi**.
+**DropXpMobs** — плагин для Paper 26.3 от игрока **MrFanzi**.
 
-- **XP from cramming and wither roses.** Mobs killed by entity cramming (for example, a minecart cramming farm) or by a wither rose drop the same XP as if a player had killed them. Wither from other sources gives no XP, and there is never double XP.
-- **Happy ghasts lift leashed boats with players.** In vanilla, the ghast can't lift a player-controlled boat and the lead snaps. With this plugin the boat hangs under the ghast and follows it. The lead holds, the player isn't kicked for flying, and chains like ghast → boat → boat with a player work.
+- Мобы, умершие от **давки** (например, 24+ вагонетки в одном блоке) или от **визер-розы**, снова роняют опыт, столько же, сколько при убийстве игроком.
+- Иссушение от визер-скелета, визера или `/effect` опыта не даёт, двойного опыта не бывает.
+- **От одной вагонетки моб не умирает.** Нужно 24 вагонетки и больше (игровое правило `max_entity_cramming`). Моб должен быть «активен»: рядом игрок или установлен [ChunkLoaderFix](https://github.com/MrFanzi/ChunkLoaderFix).
+- 🔔 Админам приходит сообщение в чат, когда выходит новая версия с исправлениями.
+- 🌐 Сообщения на русском и английском (по языку игры каждого игрока).
 
-**Commands:** `/dropxpmobs true|false`, `/dropxpmobs ghast true|false`, `/dropxpmobs status`, `/dropxpmobs help`.
-**Permission:** `dropxpmobs.admin` (OP by default).
-**Requirements:** Paper 26.3, Java 25, server-side only.
+**Команды:** `/dropxpmobs true|false`, `/dropxpmobs status`, `/dropxpmobs reload`, `/dropxpmobs help`. **Право:** `dropxpmobs.admin` (по умолчанию у операторов).
+
+Гаст, поднимающий лодки с игроками, теперь в отдельном плагине [LeashBoats](https://github.com/MrFanzi/LeashBoats).
 
 ---
 
 <div align="center">
 
-Made with ❤️ by **MrFanzi** · [GPL-3.0](LICENSE)
+Made with ❤️ by **MrFanzi** · [Support me on Ko-fi](https://ko-fi.com/mrfanzi) · [GPL-3.0](LICENSE)
 
 </div>

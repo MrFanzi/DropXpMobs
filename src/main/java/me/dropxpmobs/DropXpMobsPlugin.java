@@ -4,27 +4,29 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * DropXpMobs — плагин от игрока MrFanzi.
+ * DropXpMobs by MrFanzi.
+ * Mobs killed by entity cramming or by a wither rose drop experience again.
  */
 public final class DropXpMobsPlugin extends JavaPlugin {
 
     public static final String AUTHOR = "MrFanzi";
+    public static final String REPO = "MrFanzi/DropXpMobs";
 
     private boolean enabledFeature;
-    private boolean ghastBoatsEnabled;
     private NamespacedKey witherRoseKey;
-    private GhastBoatListener ghastBoatListener;
+    private Lang lang;
+    private UpdateChecker updates;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
-        enabledFeature = getConfig().getBoolean("enabled", true);
-        ghastBoatsEnabled = getConfig().getBoolean("ghast-boats", true);
+        getConfig().options().copyDefaults(true);
+        saveConfig();
+        lang = new Lang(this);
+        loadSettings();
         witherRoseKey = new NamespacedKey(this, "wither_rose");
 
         getServer().getPluginManager().registerEvents(new MobXpListener(this), this);
-        ghastBoatListener = new GhastBoatListener(this);
-        getServer().getPluginManager().registerEvents(ghastBoatListener, this);
 
         DropXpMobsCommand command = new DropXpMobsCommand(this);
         var pluginCommand = getCommand("dropxpmobs");
@@ -32,20 +34,18 @@ public final class DropXpMobsPlugin extends JavaPlugin {
             pluginCommand.setExecutor(command);
             pluginCommand.setTabCompleter(command);
         }
-        getLogger().info("DropXpMobs by " + AUTHOR + " enabled. XP fix: " + (enabledFeature ? "ON" : "OFF")
-                + ", ghast boats fix: " + (ghastBoatsEnabled ? "ON" : "OFF"));
+        updates = new UpdateChecker(this, lang, REPO, "dropxpmobs.admin");
+        updates.start();
+        getLogger().info("DropXpMobs by " + AUTHOR + " enabled. XP fix: " + (enabledFeature ? "ON" : "OFF"));
     }
 
-    @Override
-    public void onDisable() {
-        if (ghastBoatListener != null) {
-            ghastBoatListener.releaseAll();
-        }
+    public void loadSettings() {
+        reloadConfig();
+        enabledFeature = getConfig().getBoolean("enabled", true);
+        lang.reload();
     }
 
-    public boolean isFeatureEnabled() {
-        return enabledFeature;
-    }
+    public boolean isFeatureEnabled() { return enabledFeature; }
 
     public void setFeatureEnabled(boolean value) {
         enabledFeature = value;
@@ -53,24 +53,7 @@ public final class DropXpMobsPlugin extends JavaPlugin {
         saveConfig();
     }
 
-    public boolean isGhastBoatsEnabled() {
-        return ghastBoatsEnabled;
-    }
-
-    public void setGhastBoatsEnabled(boolean value) {
-        ghastBoatsEnabled = value;
-        getConfig().set("ghast-boats", value);
-        saveConfig();
-        if (!value) {
-            ghastBoatListener.releaseAll();
-        }
-    }
-
-    public GhastBoatListener ghastBoats() {
-        return ghastBoatListener;
-    }
-
-    public NamespacedKey witherRoseKey() {
-        return witherRoseKey;
-    }
+    public NamespacedKey witherRoseKey() { return witherRoseKey; }
+    public Lang lang() { return lang; }
+    public UpdateChecker updates() { return updates; }
 }

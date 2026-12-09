@@ -3,17 +3,14 @@ version: '${version}'
 main: me.dropxpmobs.DropXpMobsPlugin
 api-version: '26.3'
 authors: [MrFanzi]
-description: 'Плагин от игрока MrFanzi. Опыт с мобов от давки и визер-розы + гаст поднимает лодки с игроками на поводке.'
+website: https://github.com/MrFanzi/DropXpMobs
+description: 'By MrFanzi. Mobs killed by entity cramming (minecarts) or wither roses drop XP again. / Опыт с мобов от давки и визер-розы.'
 commands:
   dropxpmobs:
-    description: '[MrFanzi] Настройки DropXpMobs: опыт с мобов (давка, визер-роза) и лодки на поводке у гаста. /dropxpmobs help — все команды'
-    usage: |-
-      /dropxpmobs true|false - вкл/выкл опыт с мобов от давки и визер-розы
-      /dropxpmobs ghast true|false - вкл/выкл подъём лодок с игроками гастом
-      /dropxpmobs status - статус плагина
-      /dropxpmobs help - список команд
+    description: '[MrFanzi] XP from cramming and wither roses / Опыт с мобов от давки и визер-розы. /dropxpmobs help'
+    usage: /dropxpmobs <true|false|status|reload|help>
     permission: dropxpmobs.admin
 permissions:
   dropxpmobs.admin:
-    description: Доступ к команде /dropxpmobs (плагин от MrFanzi)
+    description: Access to /dropxpmobs and update notifications (by MrFanzi)
     default: op

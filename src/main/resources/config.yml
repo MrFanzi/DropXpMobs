@@ -1,7 +1,13 @@
-# DropXpMobs — плагин от игрока MrFanzi
+# DropXpMobs by MrFanzi — https://github.com/MrFanzi/DropXpMobs
 
-# Опыт с мобов, умерших от давки и визер-розы (/dropxpmobs true|false)
+# XP from mobs killed by entity cramming and wither roses (/dropxpmobs true|false)
+# Опыт с мобов, умерших от давки и визер-розы
 enabled: true
 
-# Гаст поднимает лодки с игроками на поводке, поводок не рвётся (/dropxpmobs ghast true|false)
-ghast-boats: true
+# Message language: auto (each player's game language, console in English), en, ru
+# Язык сообщений: auto (язык игры каждого игрока), en, ru
+language: auto
+
+# Tell admins in chat when a new version is released on GitHub
+# Сообщать админам в чате о выходе новой версии
+check-for-updates: true
